@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
 </head>
 <body>
 
@@ -186,6 +189,29 @@
     </div>
   </section>
 
+  <!-- RELÓGIO 3D (three.js) -->
+  <section class="section relogio" id="relogio">
+    <div class="container relogio-container">
+      <div class="relogio-stage" id="relogioStage">
+        <!-- A fotografia fica à vista enquanto o 3D não carrega, ou se não houver WebGL -->
+        <img src="images/relogio_pendulo_ingles.png" alt="Relógio de Pêndulo Inglês" loading="lazy" />
+        <canvas tabindex="0" role="img" aria-label="Modelo 3D do relógio de pêndulo. Use as setas esquerda e direita para o rodar."></canvas>
+      </div>
+      <div class="relogio-content">
+        <span class="label">Peça em 3D</span>
+        <h2>O tempo, visto de perto</h2>
+        <p>Uma interpretação em 3D do relógio de pêndulo inglês da nossa galeria. Arraste para o rodar, abra-lhe a porta, ouça-o bater.</p>
+        <p>Está certo pela hora de Lisboa, e o disco no arco mostra a fase da Lua de hoje.</p>
+        <p class="relogio-agora" hidden><span id="relogioHora"></span><span id="relogioLua"></span></p>
+        <div class="relogio-accoes" id="relogioAccoes" hidden>
+          <button type="button" class="btn btn-primary" id="relogioPorta">Abrir a porta</button>
+          <button type="button" class="btn btn-ghost" id="relogioZoom">Ver o mostrador</button>
+          <button type="button" class="btn btn-ghost" id="relogioSom">Ouvir as horas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SCROLL SCENE -->
   <section class="scroll-scene" id="scrollScene">
     <div class="scroll-scene-sticky">
@@ -351,5 +377,6 @@
   </button>
 
   <script src="main.js"></script>
+  <script type="module" src="relogio3d.js"></script>
 </body>
 </html>

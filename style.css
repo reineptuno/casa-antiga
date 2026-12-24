@@ -436,6 +436,84 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ============================================================
+   RELÓGIO 3D
+   ============================================================ */
+.relogio { background: var(--bg-2); padding: 3rem 0; }
+
+.relogio-container {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.relogio-stage {
+  position: relative;
+  height: min(92vh, 900px);
+  min-height: 520px;
+  /* esbate as margens, para o relógio e a sombra se fundirem com a página */
+  -webkit-mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+
+.relogio-stage img,
+.relogio-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.9s ease;
+}
+
+.relogio-stage img { object-fit: contain; }
+
+.relogio-stage canvas {
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y; /* no telemóvel, a página continua a deslizar na vertical */
+}
+.relogio-stage.a-rodar canvas { cursor: grabbing; }
+.relogio-stage canvas:focus-visible { outline: 1px solid var(--gold); outline-offset: -4px; }
+
+.relogio-stage.pronto img { opacity: 0; }
+.relogio-stage.pronto canvas { opacity: 1; }
+
+.relogio-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+
+.relogio-content p {
+  color: var(--cream-muted);
+  max-width: 30rem;
+  margin-bottom: 1rem;
+}
+
+.relogio-content .relogio-agora:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 2rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+#relogioHora {
+  font-size: 3.4rem;
+  font-style: normal;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.relogio-accoes:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* ============================================================
    SCROLL SCENE
    ============================================================ */
 .scroll-scene {
@@ -871,6 +949,8 @@ a { color: inherit; text-decoration: none; }
   .servicos-grid { grid-template-columns: 1fr; gap: 1px; }
   .pecas-grid { grid-template-columns: repeat(2, 1fr); }
   .sobre-container { grid-template-columns: 1fr; gap: 3rem; }
+  .relogio-container { grid-template-columns: 1fr; gap: 1.5rem; }
+  .relogio-stage { height: 78vh; }
   .sobre-img { max-width: 480px; }
   .contacto-container { grid-template-columns: 1fr; gap: 3rem; }
   .sobre-numeros { grid-template-columns: repeat(3, 1fr); }
