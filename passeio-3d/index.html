@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Passeio ao pôr do sol</title>
+<meta name="claude:search" content="Cena 3D interativa em three.js: um menino de desenho animado, com cabelo despenteado, camisola azul de malha e ténis enormes, atravessa uma rua antiga ao pôr do sol. Arrasta-se para rodar a câmara, faz-se zoom e carrega-se em Andar para o pôr a caminhar. Diorama animado, cartoon 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#d98672;overflow:hidden;font:600 16px/1.2 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+nav{position:fixed;left:0;right:0;bottom:16px;padding:0 14px;display:flex;justify-content:space-between;pointer-events:none}
+button{pointer-events:auto;min-height:46px;padding:0 22px;border:0;border-radius:23px;font:inherit;cursor:pointer;color:#fff3e6;background:#4a2a35d9}
+#walk{background:#ffe3b8;color:#4a2230}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#4a2230;background:linear-gradient(#cf8380,#f2a57f 55%,#ffd796 72%,#8d5f62);transition:opacity .8s}
+#msg.off{opacity:0;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Menino de desenho animado a caminhar numa rua antiga ao pôr do sol"></canvas>
+<nav><button id="walk" aria-pressed="false">Andar</button><button id="reset" aria-label="Repor a vista inicial">Repor</button></nav>
+<div id="msg" role="status">A montar a rua…</div>
+<script>
+// Se o módulo não chegar a arrancar (sem rede, sem WebGL), dizer porquê.
+window.addEventListener('error', e => { const m = document.getElementById('msg'); if (!m.classList.contains('off')) m.textContent = 'Não foi possível abrir a cena 3D neste navegador.'; }, true);
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
